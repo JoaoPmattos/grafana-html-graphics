@@ -1,0 +1,183 @@
+/* =========================================================
+   BASE DOS CARDS  ·  cole antes do CSS de cada card
+   Padrão: card rgba(0,0,0,.2) + borda rgba(255,255,255,.12),
+   Inter negrito, MAIÚSCULAS, texto branco, scrollbar branca,
+   hover em tudo, animação só na 1ª carga.
+   Tudo escopado em .fx (nada de html, body, :root ou *).
+   ========================================================= */
+:host { container-type: inline-size; }
+
+.fx {
+  --azul: #38a5f0; --verde: #22c55e; --roxo: #9b5cff; --amarelo: #facc15;
+  --laranja: #fb923c; --verm: #ef4444;
+  --mut: rgba(255, 255, 255, .62);
+  --card: rgba(0, 0, 0, .2);
+  --bd: rgba(255, 255, 255, .12);
+  --ease: .4s cubic-bezier(.2, .8, .2, 1);
+  position: relative;
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  padding: .35rem;                       /* folga para o card subir no hover */
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  font-weight: 600;
+  color: #fff;
+  text-transform: uppercase;
+  overflow: hidden;
+}
+
+.fx *, .fx *::before, .fx *::after { box-sizing: border-box; }
+
+/* scrollbar branca (o Grafana aplica scrollbar-width: thin) */
+.fx, .fx * { scrollbar-width: auto !important; scrollbar-color: rgba(255, 255, 255, .9) transparent !important; }
+.fx ::-webkit-scrollbar { width: .45rem; height: .45rem; }
+.fx ::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, .9); border-radius: 1rem; }
+.fx ::-webkit-scrollbar-track { background: transparent; }
+
+.fx small { font-size: .6em; font-weight: 700; color: var(--mut); text-transform: none; }
+
+/* ---------- card ---------- */
+.fx-card {
+  position: relative;
+  min-width: 0;
+  min-height: 0;
+  background: var(--card);
+  border: 1px solid var(--bd);
+  border-radius: 1rem;
+  transition: transform var(--ease), border-color var(--ease), box-shadow var(--ease);
+  will-change: transform;
+}
+
+.fx-card::after {                         /* brilho no hover (sem filter/backdrop no card) */
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  pointer-events: none;
+  background: radial-gradient(120% 80% at 0% 0%, color-mix(in srgb, var(--c, var(--azul)) 18%, transparent), transparent 60%);
+  opacity: 0;
+  transition: opacity var(--ease);
+}
+
+.fx-card:hover {
+  transform: translate3d(0, -3px, 0);
+  border-color: color-mix(in srgb, var(--c, var(--azul)) 70%, transparent);
+  box-shadow: 0 .7rem 1.6rem rgba(0, 0, 0, .35);
+}
+
+.fx-card:hover::after { opacity: 1; }
+
+/* ---------- cabeçalho de card ---------- */
+.fx-topo {
+  display: flex;
+  align-items: center;
+  gap: .6rem;
+  margin-bottom: .7rem;
+}
+
+.fx-topo h3 {
+  margin: 0;
+  flex: 1;
+  font-size: .9rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+}
+
+.fx-ico {
+  flex: none;
+  width: 2.2rem;
+  height: 2.2rem;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: var(--c, var(--azul));
+  background: color-mix(in srgb, var(--c, var(--azul)) 16%, transparent);
+  border: 1px solid color-mix(in srgb, var(--c, var(--azul)) 45%, transparent);
+  transition: background var(--ease), color var(--ease);
+}
+
+.fx-ico svg { width: 1.05rem; height: 1.05rem; }
+.fx-card:hover .fx-ico { background: var(--c, var(--azul)); color: #04121f; }
+
+/* ---------- botão de ajuda (?) e popup opaco ---------- */
+.fx-ajuda {
+  flex: none;
+  width: 1.7rem;
+  height: 1.7rem;
+  border-radius: 50%;
+  border: 1px solid var(--bd);
+  background: rgba(255, 255, 255, .06);
+  color: #fff;
+  font: 800 .8rem/1 Inter, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+  transition: background var(--ease), border-color var(--ease), transform var(--ease);
+}
+
+.fx-ajuda:hover, .fx-ajuda:focus-visible {
+  background: var(--c, var(--azul));
+  border-color: var(--c, var(--azul));
+  color: #04121f;
+  transform: translateY(-2px);
+}
+
+.fx-pop {
+  position: absolute !important;          /* fixed some dentro do painel do Grafana */
+  z-index: 20;
+  inset: auto .8rem .8rem .8rem;
+  padding: 1rem 1.1rem;
+  border-radius: 1rem;
+  background: #0b0e15;                    /* opaco, sem efeito de vidro */
+  border: 1px solid var(--bd);
+  box-shadow: 0 1rem 2.4rem rgba(0, 0, 0, .55);
+  font-size: .74rem;
+  line-height: 1.5;
+  text-transform: none;
+  font-weight: 500;
+}
+
+.fx-pop b { display: block; margin-bottom: .35rem; text-transform: uppercase; font-weight: 800; }
+
+.fx-pop button {
+  position: absolute;
+  top: .55rem;
+  right: .6rem;
+  border: 0;
+  background: none;
+  color: var(--mut);
+  font: 800 1rem/1 Inter, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+}
+
+/* ---------- tooltip (dentro do painel) ---------- */
+.fx-tip {
+  position: absolute;
+  z-index: 30;
+  pointer-events: none;
+  padding: .45rem .65rem;
+  border-radius: .6rem;
+  background: #0b0e15;
+  border: 1px solid var(--bd);
+  font-size: .68rem;
+  font-weight: 700;
+  white-space: normal;
+  max-width: 16rem;
+  opacity: 0;
+  transform: translateY(4px);
+  transition: opacity .15s, transform .15s;
+}
+
+.fx-tip.on { opacity: 1; transform: none; }
+
+/* ---------- entrada só na 1ª carga ---------- */
+.fx.fx-anim .fx-card {
+  animation: fx-entra .6s cubic-bezier(.2, .8, .2, 1) backwards;   /* nunca "both": trava o hover */
+  animation-delay: calc(var(--i, 0) * 70ms);
+}
+
+@keyframes fx-entra {
+  from { opacity: 0; transform: translate3d(0, .8rem, 0); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx *, .fx { animation: none !important; transition: none !important; }
+}

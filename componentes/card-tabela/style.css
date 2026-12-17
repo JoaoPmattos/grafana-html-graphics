@@ -1,0 +1,122 @@
+/* =========================================================
+   CARD COM TABELA  ·  cole depois do base.css
+   Tabela centralizada, ordenável, linhas de 3rem e paginação
+   com botões redondos.
+   ========================================================= */
+.fx-grupo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: .9rem 1rem;
+}
+
+.fx-grupo:hover { transform: none; }
+
+.fx-tabela-wrap {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+}
+
+.fx-tabela {
+  width: 100%;
+  border-collapse: separate;
+  border-spacing: 0;
+  font-size: .72rem;
+  text-align: center;
+}
+
+.fx-tabela th {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  height: 2.4rem;
+  padding: 0 .6rem;
+  background: #10141d;
+  color: var(--mut);
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .07em;
+  white-space: nowrap;
+  cursor: pointer;
+  user-select: none;
+  transition: color var(--ease);
+}
+
+.fx-tabela th:first-child { border-radius: .7rem 0 0 .7rem; }
+.fx-tabela th:last-child  { border-radius: 0 .7rem .7rem 0; }
+.fx-tabela th:hover, .fx-tabela th.on { color: #fff; }
+.fx-tabela th i { display: inline-block; width: .8rem; font-style: normal; color: var(--c); }
+
+.fx-tabela td {
+  height: 3rem;
+  padding: 0 .6rem;
+  border-bottom: 1px solid rgba(255, 255, 255, .07);
+  white-space: nowrap;
+  font-variant-numeric: tabular-nums;
+  transition: background var(--ease);
+}
+
+.fx-tabela tbody tr:hover td { background: rgba(255, 255, 255, .05); }
+.fx-tabela tbody tr:last-child td { border-bottom: 0; }
+
+.fx-sev {
+  display: inline-flex;
+  align-items: center;
+  gap: .4rem;
+  padding: .25rem .65rem;
+  border-radius: 1rem;
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .05em;
+  color: var(--s);
+  background: color-mix(in srgb, var(--s) 14%, transparent);
+  border: 1px solid color-mix(in srgb, var(--s) 40%, transparent);
+}
+
+.fx-sev::before {
+  content: "";
+  width: .45rem;
+  height: .45rem;
+  border-radius: 50%;
+  background: var(--s);
+}
+
+.fx-sev[data-s="INFO"]    { --s: #38a5f0; }
+.fx-sev[data-s="ATENÇÃO"] { --s: #facc15; }
+.fx-sev[data-s="ALTA"]    { --s: #fb923c; }
+.fx-sev[data-s="CRÍTICA"] { --s: #ef4444; }
+.fx-sev[data-s="CRÍTICA"]::before { animation: fx-pisca .9s ease-in-out infinite; }
+
+@keyframes fx-pisca { 50% { opacity: .25; } }
+
+/* ---------- paginação ---------- */
+.fx-pags {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: .4rem;
+  padding-top: .7rem;
+}
+
+.fx-pags button {
+  width: 2rem;
+  height: 2rem;
+  border-radius: 50%;
+  border: 1px solid var(--bd);
+  background: rgba(255, 255, 255, .05);
+  color: #fff;
+  font: 800 .7rem/1 Inter, Helvetica, Arial, sans-serif;
+  cursor: pointer;
+  transition: background var(--ease), border-color var(--ease), transform var(--ease);
+}
+
+.fx-pags button:hover:not(:disabled) { transform: translateY(-2px); border-color: var(--c); }
+.fx-pags button.on { background: var(--c); border-color: var(--c); color: #04121f; }
+.fx-pags button:disabled { opacity: .3; cursor: default; }
+
+@container (max-width: 560px) {
+  .fx-tabela { font-size: .64rem; }
+  .fx-tabela .fx-opc { display: none; }     /* colunas opcionais somem no estreito */
+}

@@ -1,0 +1,70 @@
+/* =========================================================
+   CARDS DE NÚMERO (KPI)  ·  cole depois do base.css
+   Ícone + subtítulo no canto superior esquerdo, valor embaixo,
+   mini-gráfico abaixo do valor (nunca atrás do número).
+   Cores de KPI: azul, verde, roxo, amarelo, laranja.
+   Vermelho só para status crítico.
+   ========================================================= */
+.fx-kpis {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+  grid-auto-rows: minmax(0, 1fr);
+  gap: .7rem;
+}
+
+.fx-kpi {
+  display: flex;
+  flex-direction: column;
+  gap: .45rem;
+  padding: .8rem .9rem .7rem;
+  overflow: hidden;
+}
+
+.fx-kpi .fx-topo { margin: 0; gap: .55rem; }
+
+.fx-kpi .fx-topo span {
+  display: flex;
+  flex-direction: column;
+  gap: .12rem;
+  min-width: 0;
+}
+
+.fx-kpi .fx-topo b { font-size: .74rem; font-weight: 800; letter-spacing: .05em; }
+.fx-kpi .fx-topo em { font-style: normal; font-size: .62rem; color: var(--mut); letter-spacing: .04em; }
+
+.fx-valor {
+  margin-top: auto;
+  display: flex;
+  align-items: baseline;
+  gap: .5rem;
+  flex-wrap: wrap;
+}
+
+.fx-valor strong {
+  font-size: 1.9rem;
+  font-weight: 800;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
+}
+
+.fx-delta { font-size: .64rem; font-weight: 800; letter-spacing: .04em; }
+.fx-delta.sobe { color: var(--verde); }
+.fx-delta.desce { color: var(--laranja); }
+
+.fx-spark { width: 100%; height: 2.2rem; flex: none; }
+
+/* limites: 85% laranja, 95% vermelho com contorno pulsando */
+.fx-kpi[data-nivel="alto"] { --c: var(--laranja); }
+.fx-kpi[data-nivel="critico"] { --c: var(--verm); animation: fx-alarme 1.1s ease-in-out infinite; }
+.fx-kpi[data-nivel="alto"] .fx-valor strong { color: var(--laranja); }
+.fx-kpi[data-nivel="critico"] .fx-valor strong { color: var(--verm); }
+
+@keyframes fx-alarme {
+  50% { border-color: var(--verm); box-shadow: 0 0 0 2px rgba(239, 68, 68, .35); }
+}
+
+@container (max-width: 520px) {
+  .fx-valor strong { font-size: 1.5rem; }
+}

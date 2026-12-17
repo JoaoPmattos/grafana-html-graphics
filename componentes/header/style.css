@@ -1,0 +1,147 @@
+/* =========================================================
+   HEADER  ·  LOGO | TÍTULO + SUBTÍTULO | RELÓGIO
+   Painel HTML Graphics, gridPos h=3, w=24, transparent LIGADO
+   (header e subheader são a exceção ao "transparent desligado").
+   Tudo escopado em .fx-header: nada de html, body, :root ou *.
+   ========================================================= */
+:host { container-type: inline-size; }
+
+.fx-header {
+  --fx-destaque: #38a5f0;           /* cor de destaque do cliente */
+  --fx-mut: rgba(255, 255, 255, .62);
+  --fx-ease: .4s cubic-bezier(.2, .8, .2, 1);
+  box-sizing: border-box;
+  width: 100%;
+  height: 100%;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 2.4fr) minmax(0, 1fr);
+  align-items: center;
+  gap: 1rem;
+  padding: 0 1.2rem;
+  font-family: Inter, Helvetica, Arial, sans-serif;
+  color: #fff;
+  text-transform: uppercase;
+  background: linear-gradient(90deg, rgba(0, 0, 0, .25), rgba(0, 0, 0, .12) 50%, rgba(0, 0, 0, .25));
+  border: 1px solid rgba(255, 255, 255, .12);
+  border-radius: 1.5rem;
+  position: relative;
+  overflow: hidden;
+}
+
+/* filete de destaque embaixo */
+.fx-header::after {
+  content: "";
+  position: absolute;
+  left: 15%;
+  right: 15%;
+  bottom: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--fx-destaque), transparent);
+  opacity: .8;
+}
+
+.fx-logo {
+  justify-self: start;
+  height: 70%;
+  max-height: 3.2rem;
+  display: flex;
+  align-items: center;
+  color: rgba(255, 255, 255, .85);
+  border-radius: .8rem;
+  transition: transform var(--fx-ease), filter var(--fx-ease);
+}
+
+.fx-logo svg,
+.fx-logo img {
+  height: 100%;
+  width: auto;
+  display: block;
+}
+
+.fx-logo:hover {
+  transform: translateY(-2px);
+  filter: drop-shadow(0 0 .6rem rgba(56, 165, 240, .45));
+}
+
+.fx-titulo {
+  text-align: center;
+  min-width: 0;
+}
+
+.fx-titulo h1 {
+  margin: 0;
+  font-size: 1.55rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1.15;
+}
+
+.fx-titulo p {
+  margin: .25rem 0 0;
+  font-size: .72rem;
+  font-weight: 700;
+  letter-spacing: .14em;
+  color: var(--fx-mut);
+}
+
+.fx-relogio {
+  justify-self: end;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: .15rem;
+  padding: .45rem .9rem;
+  border-radius: 1rem;
+  background: rgba(0, 0, 0, .2);
+  border: 1px solid rgba(255, 255, 255, .12);
+  transition: border-color var(--fx-ease), transform var(--fx-ease);
+}
+
+.fx-relogio:hover {
+  border-color: var(--fx-destaque);
+  transform: translateY(-2px);
+}
+
+.fx-relogio strong {
+  font-size: 1.35rem;
+  font-weight: 800;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .04em;
+}
+
+.fx-relogio span {
+  font-size: .68rem;
+  font-weight: 700;
+  color: var(--fx-mut);
+  letter-spacing: .1em;
+}
+
+/* entrada só na 1ª carga (a classe sai depois da animação) */
+.fx-header.fx-anim .fx-titulo,
+.fx-header.fx-anim .fx-logo,
+.fx-header.fx-anim .fx-relogio {
+  animation: fx-sobe .7s cubic-bezier(.2, .8, .2, 1) backwards;
+}
+
+.fx-header.fx-anim .fx-titulo { animation-delay: .08s; }
+.fx-header.fx-anim .fx-relogio { animation-delay: .16s; }
+
+@keyframes fx-sobe {
+  from { opacity: 0; transform: translateY(.6rem); }
+}
+
+/* painel estreito: container query (media query não funciona bem no Grafana) */
+@container (max-width: 760px) {
+  .fx-titulo h1 { font-size: 1.1rem; }
+  .fx-relogio span { display: none; }
+}
+
+@container (max-width: 520px) {             /* bem estreito: só o título, logo e relógio somem */
+  .fx-header { grid-template-columns: minmax(0, 1fr); }
+  .fx-logo, .fx-relogio { display: none; }
+  .fx-titulo p { white-space: normal; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fx-header *, .fx-header { animation: none !important; transition: none !important; }
+}

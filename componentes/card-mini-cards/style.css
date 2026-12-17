@@ -1,0 +1,106 @@
+/* =========================================================
+   CARD COM MINI-CARDS  ·  cole depois do base.css
+   Um card de grupo com uma grade de mini-cards que preenche
+   toda a altura (colunas x linhas calculadas no onRender).
+   ========================================================= */
+.fx-grupo {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  padding: .9rem 1rem;
+}
+
+.fx-grupo:hover { transform: none; }      /* o grupo não sobe; os mini-cards sim */
+
+.fx-resumo {
+  font-size: .64rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: var(--mut);
+}
+
+.fx-minis {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  gap: .6rem;
+}
+
+.fx-mini {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: .45rem;
+  padding: .6rem .7rem;
+  background: rgba(0, 0, 0, .2);
+  cursor: default;
+}
+
+.fx-mini-nome {
+  display: flex;
+  align-items: center;
+  gap: .45rem;
+  font-size: .7rem;
+  font-weight: 800;
+  letter-spacing: .04em;
+  line-height: 1.2;
+  word-break: break-word;
+}
+
+.fx-ponto {
+  flex: none;
+  width: .55rem;
+  height: .55rem;
+  border-radius: 50%;
+  background: var(--st);
+  animation: fx-pulso var(--vel) ease-out infinite;
+}
+
+.fx-mini[data-st="ok"]      { --st: #22c55e; --vel: 2.4s; --c: #22c55e; }
+.fx-mini[data-st="atencao"] { --st: #facc15; --vel: 1.5s; --c: #facc15; }
+.fx-mini[data-st="queda"]   { --st: #ef4444; --vel: .9s;  --c: #ef4444; }
+.fx-mini[data-st="queda"] { border-color: rgba(239, 68, 68, .55); }
+
+@keyframes fx-pulso {
+  0%   { box-shadow: 0 0 0 0 color-mix(in srgb, var(--st) 70%, transparent); }
+  100% { box-shadow: 0 0 0 .5rem transparent; }
+}
+
+.fx-barra {
+  display: grid;
+  grid-template-columns: 2.4rem minmax(0, 1fr) 2.6rem;
+  align-items: center;
+  gap: .4rem;
+  font-size: .6rem;
+  font-weight: 800;
+  color: var(--mut);
+}
+
+.fx-barra i {
+  height: .38rem;
+  border-radius: 1rem;
+  background: rgba(255, 255, 255, .08);
+  overflow: hidden;
+}
+
+.fx-barra i::before {
+  content: "";
+  display: block;
+  height: 100%;
+  width: var(--p);
+  border-radius: inherit;
+  background: var(--cb, #38a5f0);
+  transition: width .6s cubic-bezier(.2, .8, .2, 1);
+}
+
+.fx-barra b { color: #fff; text-align: right; font-variant-numeric: tabular-nums; }
+.fx-barra.alto { --cb: #fb923c; }
+.fx-barra.critico { --cb: #ef4444; }
+
+.fx-sem {
+  font-size: .62rem;
+  font-weight: 800;
+  letter-spacing: .06em;
+  color: #ef4444;
+}
